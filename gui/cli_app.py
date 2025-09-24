@@ -11,39 +11,42 @@ def list_logs():
 
 def view_log():
     logs = list_logs()
-    choice = input("Qaysi logni ko‘rmoqchisiz (raqam bilan): ")
+    choice = input("Введите номер лога для просмотра: ")
     try:
         idx = int(choice) - 1
         if 0 <= idx < len(logs):
             log_path = os.path.join(LOGS_DIR, logs[idx])
-            with open(log_path, "r") as f:
+            with open(log_path, "r", encoding="utf-8", errors="ignore") as f:
+                print("\n--- Содержимое ---")
                 print(f.read())
+                print("--- Конец файла ---")
         else:
-            print("Noto‘g‘ri raqam.")
+            print("❌ Неверный номер.")
     except Exception as e:
-        print(f"Xatolik: {e}")
+        print(f"❌ Ошибка: {e}")
 
 def send_test_email():
-    # Parallel scriptni chaqiramiz
+    # Запуск параллельного скрипта
     subprocess.run(["python3", "../project_parallel.py"])
 
 def main():
     while True:
-        print("\n=== Project CLI Menu ===")
-        print("1. Test email yuborish")
-        print("2. Loglarni ko‘rish")
-        print("3. Chiqish")
-        choice = input("Tanlang (1-3): ")
+        print("\n=== Меню Project CLI ===")
+        print("1. Отправить тестовое письмо")
+        print("2. Просмотреть логи")
+        print("3. Выход")
+        choice = input("Выберите пункт (1-3): ")
 
         if choice == "1":
             send_test_email()
-            print("✅ Test email yuborildi. Natija ../logs/cli_send_email.log faylida.")
+            print("✅ Тестовое письмо отправлено. Результат сохранён в ../logs/cli_send_email.log")
         elif choice == "2":
             view_log()
         elif choice == "3":
+            print("👋 Завершение работы.")
             break
         else:
-            print("Noto‘g‘ri tanlov. Qaytadan urinib ko‘ring.")
+            print("❌ Неверный выбор. Введите 1-3.")
 
 if __name__ == "__main__":
     main()

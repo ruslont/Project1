@@ -6,13 +6,13 @@ from config import EMAIL_SETTINGS, TEST_RECEIVER
 
 def send_email(subject: str, body: str, receiver: str = TEST_RECEIVER):
     """
-    SMTP orqali email yuborish funksiyasi
+    Функция отправки email через SMTP
     """
     try:
-        # Yuboruvchi va qabul qiluvchilar
+        # Отправитель и получатель
         sender = EMAIL_SETTINGS["username"]
 
-        # Xabarni tayyorlash
+        # Подготовка письма
         msg = MIMEMultipart()
         msg["From"] = sender
         msg["To"] = receiver
@@ -20,15 +20,15 @@ def send_email(subject: str, body: str, receiver: str = TEST_RECEIVER):
 
         msg.attach(MIMEText(body, "plain"))
 
-        # SMTP serverga ulanish
+        # Подключение к SMTP серверу
         with smtplib.SMTP(EMAIL_SETTINGS["smtp_server"], EMAIL_SETTINGS["smtp_port"]) as server:
             server.starttls()
             server.login(sender, EMAIL_SETTINGS["password"])
             server.sendmail(sender, receiver, msg.as_string())
 
-        print(f"✅ Email yuborildi: {subject}")
+        print(f"✅ Письмо успешно отправлено: {subject}")
         return True
 
     except Exception as e:
-        print(f"❌ Yuborishda xatolik: {e}")
+        print(f"❌ Ошибка при отправке: {e}")
         return False
